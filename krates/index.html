@@ -47,7 +47,8 @@ United States only.</p>
 <h2>Access requested</h2>
 <p><strong>Read-only.</strong> Krates never writes to any FHIR resource and
 calls no write API. It requests a patient-facing standalone launch with these
-scopes and no others:</p>
+scopes and no others. Krates 1.0 and 1.0.1 ask for the first five only, as does
+any health system that hasn't yet switched on our current Epic app record.</p>
 
 <div class="scroll">
 <table>
@@ -57,6 +58,11 @@ scopes and no others:</p>
   <tr><td><code>patient/Condition.read</code></td><td>Problems</td><td>Whether a diagnosis has matching monitoring</td></tr>
   <tr><td><code>patient/MedicationRequest.read</code></td><td>Medications</td><td>Whether a medication has its conventional safety labs</td></tr>
   <tr><td><code>patient/Encounter.read</code></td><td>Encounter Information</td><td>Encounter class only, to keep results drawn during an admission off a trend line</td></tr>
+  <tr><td><code>patient/AllergyIntolerance.read</code></td><td>Allergies and Intolerances</td><td>Allergy names: shown with the record, and included in the general health chat's summary and in recipe ideas (as ingredients to avoid) when those are allowed. Any allergy on record also turns on Eat or Skip's note that it does not check for allergens</td></tr>
+  <tr><td><code>patient/Immunization.read</code></td><td>Immunizations</td><td>Showing which vaccines are on record</td></tr>
+  <tr><td><code>patient/Procedure.read</code></td><td>Procedures</td><td>Whether a screening procedure has been done, and procedures that make food goals more cautious</td></tr>
+  <tr><td><code>patient/DiagnosticReport.read</code></td><td>Diagnostic Imaging, Laboratory</td><td>The text of imaging and other reports, shown on the phone; a recorded screening report counts as that screening done</td></tr>
+  <tr><td><code>patient/DocumentReference.read</code>, <code>patient/Binary.read</code></td><td>Clinical Notes</td><td>The text of recent visit notes, shown on the phone</td></tr>
 </table>
 </div>
 
@@ -75,24 +81,32 @@ Epic's authorize endpoint does not accept a custom scheme directly.</p>
 <p>Records are stored <strong>only</strong> in the app's local database on the
 patient's iPhone, protected by the device passcode and Apple's file encryption.
 There is no account, no cloud sync, and no server that holds a patient record.
-Deleting the app deletes its database.</p>
+Deleting the app deletes its database. The patient's own iPhone backup (iCloud
+Backup or a computer), if they use one, can include it.</p>
 
 <p>Nothing from a record leaves the device unless the patient opts in. Optional
 AI features, each off until allowed on a screen that shows exactly what would be sent,
-use Google's Gemini (paid service): the sentences on a finding card and answers to
-questions typed into a card's chat. Every finding is still computed on the phone
+use Google's Gemini (paid service): the sentences on a finding card, answers to
+questions typed into a card's chat or into a general health chat, reading food
+photos and typed meals, and recipe ideas. Every finding is still computed on the phone
 either way.</p>
 
 <p>What is sent for wording: the results behind one finding (analyte, value, unit,
-reference range, date, and in chat the source it came from) and any conditions or
-medications it concerns, age in years, sex at
+reference range, date, and in chat the source it came from) and any conditions,
+medications or family history it concerns, age in years, sex at
 birth and, if the patient entered them, country of birth, work and smoking status, and
-typed question text. <strong>Never sent:</strong> name, date of birth, address, email,
+typed question text. A general health chat the patient starts also sends a summary of
+the record: age range, sex at birth, conditions, medications, allergies, recent
+results, Apple Health and wearable averages, and the food log against the patient's
+goals, plus details a reply asks for, such as one test's history or a month of steps.
+Recipe ideas send the names of allergies on record and no other record data.
+<strong>Never sent:</strong> name, date of birth, address, email,
 phone, or medical record number. These requests pass through a relay that holds the
 model provider's API key so no key ships inside the app; it stores no request content.
-It keeps daily request counts per pseudonymous (hashed) device code for 35 days, for
-usage statistics and rate limiting. Devices authenticate to it with Apple's App
-Attest. AI features are off for any profile under 18.</p>
+It keeps daily counts per pseudonymous (hashed) device code for 35 days (app opens,
+Today views, shares and AI requests), for usage statistics and rate limiting. The code
+and the day it was first seen are kept up to 400 days. Devices
+authenticate to it with Apple's App Attest. AI features are off for any profile under 18.</p>
 
 <p>Full detail: the <a href="https://lizwiseelv.com/krates/privacy/">privacy policy</a>.</p>
 
