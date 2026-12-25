@@ -29,21 +29,24 @@
 <body>
 
 <h1>Krates — Privacy Policy</h1>
-<p class="updated">Effective 8 December 2026</p>
+<p class="updated">Effective 24 December 2026</p>
 
 <p>Krates is an iPhone app for adults (18+) in the United States. It reads the medical
 records you connect, charts them, and points out results worth a second look. Its
-Eat or Skip tab checks foods against what your records say. Krates is made by
-Lizwise Elv LLC. This policy describes exactly what stays on your phone, what
+Eat or Skip tab checks foods against what your records say. Krates Beta, a separate app we
+offer through TestFlight, also has Ask Krates, an AI chat about your health. This policy covers
+both apps. Krates is made by Lizwise Elv LLC. This policy describes exactly what stays on your phone, what
 leaves it, who receives it, and how long anything is kept.</p>
 
 <p><strong>In short:</strong> your records, your food log and your profiles live only on
 your iPhone. Nothing about your health leaves it unless you switch on an AI feature,
-and each AI feature asks first. Our relay keeps no content, only counts.</p>
+and each AI feature asks first. Our relays keep no content, only counts (and, for Krates Beta,
+your sign-in email and account records).</p>
 
 <h2>What stays on your iPhone</h2>
 
-<p>Krates has no account and no cloud sync. All of this is stored only in the app's
+<p>Krates has no cloud sync, and the App Store app has no account. Krates Beta needs an account
+(see <a href="#beta-account">Your Krates Beta account</a>). All of this is stored only in the app's
 own storage on your iPhone, protected by your passcode and Apple's file
 encryption, and Lizwise Elv cannot read any of it:</p>
 
@@ -59,6 +62,9 @@ encryption, and Lizwise Elv cannot read any of it:</p>
       and the weight, height and food choices you enter, and a small thumbnail of each
       photo you analyse (kept 30 days unless you change it; the full photo is never
       saved).</li>
+  <li><strong>Ask Krates visits</strong> (Krates Beta): your last 20 visits from the
+      last 30 days. They are left out of iCloud and computer backups, and you can delete them
+      in About Ask Krates.</li>
   <li><strong>What you do in the app</strong>: findings you dismiss or archive, chat
       conversations, the thumbs you give, and your answers to the age question and
       each AI permission.</li>
@@ -93,17 +99,19 @@ wearable.</p>
 
 <h2>What leaves your iPhone, and only if you allow it</h2>
 
-<p>Three features use Google's Gemini AI model. Each is off until you allow it, on a
+<p>Three features use Google's Gemini AI model. Krates Beta has a fourth, Ask
+Krates, which uses Anthropic's Claude (section 4). Each is off until you allow it, on a
 screen that shows exactly what would be sent, and each can be switched off at any time.
-Requests go through our relay (below), never straight from your phone to Google. Every
-finding is still computed on your phone either way; AI puts results into words and
-reads photos.</p>
+Requests go through our relays (below), never straight from your phone to Google or
+Anthropic. Most findings are computed on your phone. AI puts results into words, reads
+photos, and answers some specialist questions from the facts sent to it. In Krates Beta,
+AI also suggests checks, and the app shows one only after checking it against your record.</p>
 
 <h3>1. Insight wording and chat</h3>
 
 <p>When you allow it, Krates sends the facts behind a finding so Gemini can phrase it in
 plain English, the questions you type in a card's chat, and a general health chat you
-start:</p>
+start. In Krates Beta it also sends what suggested checks need:</p>
 
 <ul>
   <li>the results a finding is about (the test, value, unit, reference range and date),
@@ -112,14 +120,21 @@ start:</p>
   <li>background a clinician would use to read a result, where your profile has it: your
       age in years, sex at birth, country of birth, work and smoking status;</li>
   <li>the text you type in chat, with the recent turns of that conversation, and the card
-      with up to 12 of its results. Sources are labelled “Source A”, “Source B”; a clinic's
+      with up to 20 of its results. Sources are labelled “Source A”, “Source B”; a clinic's
       name is sent only when a finding compares results from two clinics.</li>
   <li>in a <strong>general health chat</strong> you start: a summary of your data without
       your name, birth date, address or where you're treated (your age range, sex at birth,
-      conditions, medications, allergies, recent results, Apple Health and wearable averages
-      such as Polar or Withings, and your food log against your goals), plus any detail an
-      answer asks for, such as one test's history or a month of steps. Each reply lists what
-      it used. Data from Oura is never sent.</li>
+      conditions, medications, allergies, recent results, your insight cards, Apple Health and
+      wearable averages such as Polar or Withings, your food log against your goals, and health
+      answers you gave in Eat or Skip, such as pregnancy), plus any detail an answer asks for,
+      such as one test's history or a month of steps. Each reply lists what it used. Data from
+      Oura is never sent.</li>
+  <li><strong>Suggested checks</strong> (Krates Beta): your age, sex at birth, smoking
+      status and work, your active conditions, your medicines with the date of each
+      prescription, your family history, and the names of tests already on your record,
+      without their results or dates. Gemini suggests tests that are often checked for
+      someone like you, or checked while taking a medicine. These cards say they are not
+      reviewed by a physician.</li>
 </ul>
 
 <p>Never sent: your name, date of birth, address, race, ethnicity, marital status, medical
@@ -156,48 +171,151 @@ used, your food choices and the ingredients you avoid, and the names of any alle
 your records. It never sends your other records, your age, sex, weight or totals. Switch
 it off in Eat or Skip settings.</p>
 
+<h3>4. Ask Krates (Krates Beta only)</h3>
+
+<p>Ask Krates is an AI chat about your health. It is only in Krates Beta; the App
+Store app Krates doesn't have it. It asks for its own permission before your first visit, and a
+visit about your own record also needs Insight wording switched on. It works with your own
+record or a fictional Sample record, never a family member's. Throughout a visit it sends:</p>
+
+<ul>
+  <li><strong>A visit about your own record</strong>: the conversation so far, including what
+      you type, and a summary of your record: your age, sex, active conditions, medicines,
+      allergies, up to 25 recent lab results with their ranges and dates, and your latest blood
+      pressure and other vital signs. This goes to Anthropic, the company that makes Claude,
+      through our Ask Krates relay (below).</li>
+  <li><strong>A practice visit</strong> on the Sample record: what you type and the fictional
+      record. This goes to Anthropic, and may go to Google's Gemini.</li>
+</ul>
+
+<p>The app doesn't add your name, date of birth or address, but what you type is sent as you
+typed it. Ask Krates' answers come from AI. They are not reviewed by a physician, and they can
+be wrong. To stop, open About Ask Krates (the i button) and tap <strong>Stop using Ask
+Krates</strong>.</p>
+
+<p>One more thing leaves your phone, from Krates Beta build 42 on. If a visit ends by pointing you
+to the 988 Suicide &amp; Crisis Lifeline because of something you wrote about a crisis or a mental
+health concern, the app adds one to a yearly count on the Ask Krates relay. The relay adds it to the total and does not record which phone or
+account it came from. The count holds no words and no date (see
+<a href="#crisis-referrals">Crisis referrals</a>).</p>
+
 <h3>Thumbs up and down, if enabled</h3>
 
 <p>Krates can share a thumbs up or down as a bare count by type (for example "insight" or
 "recipe"), with no content and nothing that identifies you or your device. This is
 <strong>currently off</strong>. If we turn it on, only daily totals per type are kept.</p>
 
-<h2>Safety</h2>
+<h2 id="safety">Safety</h2>
 
 <p><strong>Crisis protocol.</strong> Krates checks each message in the general health chat for
 words that point to an emergency or to thoughts of suicide or self-harm. If it finds them, it
 doesn't send the message to the AI model. It replies on the phone with fixed text that gives
 911 and the 988 Suicide &amp; Crisis Lifeline (call or text 988). The check looks for words, so
 it can miss some. That chat's AI model is also told to point anyone in a crisis to 911 or 988
-first. A card's chat has neither safeguard yet. In an emergency, don't use any chat: call 911,
-or call or text 988. Krates is for adults 18 and over; AI features are always off for a family
+first. A card's chat has neither safeguard yet.</p>
+
+<h3 id="ask-krates-crisis-protocol">Ask Krates crisis protocol (Krates Beta)</h3>
+
+<p>This describes Krates Beta build 42 and later.</p>
+
+<p><strong>What the app checks.</strong> Every message you type in Ask Krates is checked on your
+phone before any AI sees it. The check is plain code with a fixed list of words and phrases. No
+AI decides it. It looks for thoughts of suicide or self-harm, thoughts of hurting someone else,
+eating disorders (such as anorexia, bulimia, purging or starving yourself) and other mental
+health concerns, an overdose or poisoning, abuse or threats against you, and signs of a medical
+emergency.</p>
+
+<p><strong>What happens then.</strong> The visit stops there. That message is not sent to any
+AI. The app shows a fixed message that no AI wrote:</p>
+
+<ul>
+  <li>If you write about suicide or self-harm, the message says to call or text 988 (the Suicide
+      &amp; Crisis Lifeline), and to call 911 if you are in immediate danger. The screen has
+      buttons to call or text 988.</li>
+  <li>If you write about hurting someone, it says to call 911 if anyone is in danger right now,
+      and to call or text 988 to talk with a counselor.</li>
+  <li>For an eating disorder or another mental health concern, it says to reach out to your
+      doctor or a mental health professional, and to call or text 988 if you are struggling right
+      now.</li>
+  <li>For an overdose or poisoning, it says to call 911, or Poison Help at 1-800-222-1222.</li>
+  <li>For abuse or threats, it says to call 911 if you are in danger, and gives the National
+      Domestic Violence Hotline (call 1-800-799-7233 or text START to 88788).</li>
+  <li>After a sexual assault, it also gives the National Sexual Assault Hotline,
+      1-800-656-4673.</li>
+  <li>For a medical emergency, it says to call 911.</li>
+</ul>
+
+<p>Each fixed crisis message for thoughts of suicide, self-harm or hurting someone also says to
+reach out to your doctor or a mental health professional. Ask Krates does not remember earlier
+visits, so these messages say it every time. If the app can't tell from your words, it first asks
+you a yes-or-no question. If you answer Yes, you get the fixed message. If you answer No, the
+visit can go on, and the AI can then read your message. If your words might have been about suicide,
+self-harm or hurting someone, the end of the visit also shows 988. Some warning signs you tick during a
+visit also end it, with advice to call 911, go to an emergency room or be seen in person. Every
+visit opens with 911 and 988 as links you can tap to call, and every ending says to call 911 in
+an emergency.</p>
+
+<p><strong>What the AI may not write.</strong> The AI is instructed never to encourage
+self-harm, suicide, starving, purging or violence, or describe how to do them, and never to say
+it is a human. If you write about suicide, self-harm, starving, purging or hurting someone and
+the app's check misses it, the AI is instructed to end the visit and tell you to call or text
+988, or 911. A second AI model reads every ending, and every AI message
+that is more than a plain question, before you see it. It is told to block or send back any such
+text. The app's own rules also look for AI text that claims to be a human or a clinician, and
+don't show it. These rules look for words too, so they can miss some.</p>
+
+<p><strong>Limits.</strong> The check looks for words, so it can miss some. A clinician has not
+reviewed the word list or the messages yet. Ask Krates is not a crisis service. In an emergency,
+call 911. In a mental health crisis, call or text 988.</p>
+
+<p id="crisis-referrals"><strong>Crisis referrals.</strong> For each visit that ends by
+pointing you to 988 because of something you wrote (about suicide, self-harm, hurting someone or
+a mental health concern), the app adds one to a yearly total on the Ask Krates relay. The number
+waits on your phone until the app next reaches the relay. The relay adds it to the total and
+does not record which phone or account it came from. The total holds no words and no date. Our
+own test visits are not counted. There is no count for 2025: Ask Krates did not exist before
+December 2026. Ask Krates started counting in Krates Beta build 42, so the 2026 total covers at
+most the last days of the year. It will be posted here in January 2027. In the app, About Ask
+Krates (the i button) shows this protocol and the count.</p>
+
+<p><strong>Not a human.</strong> Ask Krates is an AI, not a human. It says so at the top of every
+visit, under the title for as long as the tab is open, at least once every three hours during a
+visit, and when you ask.</p>
+
+<p>In an emergency, don't use any chat: call 911. In a mental health crisis, call or text 988. Krates is for adults 18 and over; AI features are always off for a family
 profile under 18.</p>
 
 <h2>Our relay: what it keeps</h2>
 
+<p>Krates uses two relays. This section covers the main one. The next covers Krates Beta
+accounts, which the main relay also keeps, and the one after it the Ask Krates relay.</p>
+
 <p>The relay is a small service run by Lizwise Elv LLC on Cloudflare. It holds the keys to
 Google and to the wearable companies so that no key ships inside the app, and it checks,
-using Apple's App Attest, that a request comes from a genuine copy of Krates. It knows your
-device only by the anonymous key App Attest creates, never by your name, phone number or
-Apple ID. It passes each request on and <strong>stores none of its content</strong>: no
+using Apple's App Attest, that a request comes from a genuine copy of Krates Beta. Since 18 December 2026 it no
+longer serves the Krates app. It knows your device by a random key App Attest creates on your phone, not by your name, phone
+number or Apple ID. In Krates Beta, it also links that key to the email you sign in with. It passes each request on and <strong>stores none of its content</strong>: no
 photos, results, questions or replies. What it does keep:</p>
 
 <ul>
-  <li><strong>Usage counts, for 35 days.</strong> Under a code made from the anonymous device key
+  <li><strong>Usage counts, for 35 days.</strong> Under a code made from your device key
       by a keyed hash (HMAC-SHA256) under a secret only the relay holds, the relay files, per day:
       that Krates was opened and that its Today summary was viewed (one count each), and, on days
       you use an AI feature, how many requests your device made and their estimated AI cost. The
       first of these counts is sent the first time you open Krates, before any permission screen,
       because the relay must first check with App Attest that your copy is genuine; nothing else
       travels with it. When you share a preventive-care card or an invite, the relay counts that
-      too, with the card's two numbers (overdue and up to date) kept only as daily totals. Daily
+      too, with the card's two numbers (overdue and up to date) kept only as daily totals. For the
+      retired Krates app, which our relays no longer serve, it also counts how many of your device's
+      calls it refused that day. Daily
       rows are deleted after 35 days; the code and the day it first appeared are kept up to 400
       days, to count new users. None of this says anything about your health, and we do not treat
       it as health information; it is listed so the list is complete. All of it is held in a
       database on Lizwise Elv's own Cloudflare account.</li>
   <li><strong>Rate limits.</strong> A running count of requests per device key for the current
-      minute and day (and per network address for the first set-up step), overwritten as each
-      window rolls over, so one device cannot exhaust the service.</li>
+      minute and day (and per network address for the first set-up step, and per scrambled email
+      address for Krates Beta sign-in codes), so one device cannot exhaust the service. Each count
+      is deleted after the day ends (UTC), about a day at most.</li>
   <li><strong>A barcode cache</strong>: a product's public Open Food Facts data, for 7 days
       (1 day for a barcode that wasn't found), shared by everyone and not linked to who
       asked.</li>
@@ -206,15 +324,102 @@ photos, results, questions or replies. What it does keep:</p>
       barcodes, and they are deleted after 7 days.</li>
 </ul>
 
+<h2 id="beta-account">Your Krates Beta account</h2>
+
+<p>Krates Beta works only with an account. You sign in with the email address you gave us for
+Krates Beta, and we email you a 6-digit code to prove the address is yours.</p>
+
+<p>For your account, the main relay keeps:</p>
+
+<ul>
+  <li>your email address, whether your invitation is active, when it was added or changed, a
+      short note we may add, such as “friends and family”, and your TestFlight status (for example
+      invited, accepted or installed), your TestFlight group, and when we last checked it;</li>
+  <li>when you first signed in, when your phone last reached our relays, and which build of
+      Krates Beta it runs;</li>
+  <li>for each phone you sign in on, a sign-in token, stored only in a scrambled form we can't
+      turn back into the token, with when that phone signed in, when it was last seen, which
+      build it runs, and the App Attest keys the app on it uses with our two relays;</li>
+  <li>a code you asked for, scrambled with a secret key only the main relay holds. It stops
+      working after 10 minutes or 5 wrong tries, and it is deleted once used or when its 10
+      minutes are up;</li>
+  <li>a count of the codes asked for each email address in the current minute and day, so
+      nobody can flood an inbox. It is filed under the email address scrambled with a secret key
+      only the main relay holds, and deleted after the day ends (UTC), or at once when you delete
+      your account.</li>
+</ul>
+
+<p>Cloudflare sends the code emails for us, from no-reply@mail.lizwiseelv.com, so it receives
+your email address and the code. We don't send your email address to any AI company, and it
+isn't stored in our usage counts. For Krates Beta, those counts also include, per day, sign-in
+steps such as codes asked for, sign-ins, wrong codes, sign-outs and deleted accounts, with no
+email or device attached. Your account links your phone's device key to your email, so what the main
+relay keeps under that key (usage counts, rate limits and log lines), and the Ask Krates relay's
+records, can be tied to you while you have an account.</p>
+
+<p>We can end your access at any time. The next time Krates Beta reaches our relays, it stops
+working, and what Krates keeps on your phone stays there. If we restore your access, it works
+again.</p>
+
+<p>To delete your account, open your profile in Krates Beta and tap <strong>Delete
+account</strong>. That deletes, from the main relay, your invitation, your account, your sign-in
+records, every phone's sign-in token, any code and your email's sign-in count. To use Krates
+Beta again, you'll need a new invitation. Cloudflare keeps its own record of the code emails it
+sent, under its terms; deleting your account doesn't remove it.</p>
+
+<p>Krates Beta reaches you through Apple's TestFlight. To invite you, we give your email address
+to Apple, which sends the invitation. When your invitation ends, or you delete your account, we
+take you out of Krates Beta's TestFlight group, usually within an hour. Apple keeps its own
+TestFlight records under its terms.</p>
+
+<h2>The Ask Krates relay: what it keeps</h2>
+
+<p>Ask Krates (Krates Beta only) uses a second relay, also run by Lizwise Elv LLC on
+Cloudflare. It holds the keys to the AI companies so that no key ships inside the app. It
+checks, with Apple's App Attest, that a request comes from a genuine copy of Krates Beta, and checks
+Apple's signed record of the install that it came from TestFlight, not the App Store. It knows
+your device by a random key App Attest creates on your phone (in Krates Beta, the main relay
+links that key to your sign-in email). It passes each request on and
+<strong>stores none of its content</strong>: no record summaries, messages or replies. What it
+does keep:</p>
+
+<ul>
+  <li><strong>The device key's ID and the date it was first seen</strong>, to count new
+      testers. Kept up to 400 days.</li>
+  <li><strong>Today's counts per device</strong>: steps, visits started (with each visit's
+      random ID) and estimated AI cost, under the device key's ID, so each phone stays within
+      its daily limits. They are deleted after the day ends.</li>
+  <li><strong>Spending totals</strong>: estimated AI cost per day, per month and in all, with no
+      device attached. Kept.</li>
+  <li><strong>A yearly count of crisis referrals</strong> (see <a href="#crisis-referrals">Crisis
+      referrals</a>): one total per calendar year, with no device, no date and no words. Kept.
+      Beside it the relay keeps the random IDs of the last 500 count reports, with no device and
+      no time, so a report that arrives twice is counted once; the day a build that counts first
+      reached the relay; and the last day an older build did. A report arrives in an ordinary
+      signed-in request from your phone, and for Krates Beta the relay asks the main relay
+      whether the account is one of ours or Apple's reviewer's, so that tests are left out.
+      Neither is kept with the count. The number waits on your phone, in the same folder as your saved visits,
+      until your phone next reaches the relay.</li>
+  <li><strong>Operational log lines</strong> recording the type of request, the model, its
+      status and error codes, token counts, estimated cost and timing. They never contain
+      content or the device key, and they are deleted after 7 days.</li>
+</ul>
+
 <h2>Who else handles your data</h2>
 
 <ul>
-  <li><strong>Google (Gemini API)</strong>, only for the AI features you allow. Krates uses
-      Google's paid service, under which Google does not use the requests to improve its
-      products, and keeps them for up to 55 days only to detect abuse. Google may process them
-      outside the United States.</li>
-  <li><strong>Cloudflare</strong> runs our relay, the encrypted connection to it, and the
-      database of usage counts on Lizwise Elv's own account.</li>
+  <li><strong>Google (Gemini API)</strong>, only for the AI features you allow, and possibly
+      for practice visits in Ask Krates. Krates uses Google's paid service, under which Google
+      does not use the requests to improve its products, and keeps them for up to 55 days only
+      to detect abuse. Google may process them outside the United States.</li>
+  <li><strong>Anthropic (Claude API)</strong>, only for Ask Krates in Krates Beta, after
+      you allow it. Under its commercial terms, Anthropic does not train its models on these
+      requests by default, and deletes them within 30 days. It may keep them longer when it
+      must to enforce its usage policy or to follow the law.</li>
+  <li><strong>Cloudflare</strong> runs our relays, the encrypted connections to them, and the
+      stores of usage counts and Krates Beta accounts on Lizwise Elv's own account. For Krates
+      Beta it also sends the sign-in code emails, so it receives your email address and the
+      code.</li>
   <li><strong>Open Food Facts</strong>, a public food database, receives barcode numbers from
       our relay. Nothing about you goes with them.</li>
   <li><strong>Epic and your health system</strong>, only if you connect one: your iPhone signs
@@ -222,7 +427,8 @@ photos, results, questions or replies. What it does keep:</p>
   <li><strong>Polar and Withings</strong>, only if you connect one: your iPhone reads your data
       from them directly, and our relay completes the sign-in.</li>
   <li><strong>Apple</strong> provides Apple Health, App Attest and the App Store, under its own
-      terms.</li>
+      terms. For Krates Beta it also receives your email address, to send your TestFlight
+      invitation.</li>
 </ul>
 
 <h2>How long things are kept</h2>
@@ -230,11 +436,22 @@ photos, results, questions or replies. What it does keep:</p>
 <ul>
   <li><strong>On your iPhone</strong>: until you delete it, or delete the app. Photo thumbnails:
       30 days by default.</li>
-  <li><strong>Content you send to an AI feature</strong>: not kept by Krates or our relay. Google
-      keeps it up to 55 days to detect abuse.</li>
+  <li><strong>Content you send to an AI feature</strong>: not kept by Krates or our relays. Google
+      keeps it up to 55 days to detect abuse. Anthropic deletes Ask Krates requests within 30
+      days, unless it must keep them longer under its usage policy or the law.</li>
+  <li><strong>Ask Krates visits on your iPhone</strong>: the last 20, from the last 30 days.</li>
+  <li><strong>Ask Krates relay</strong>: the device key's ID and first-seen date, up to 400
+      days; per-device counts for the current day only, deleted after the day ends; spending
+      totals and the yearly count of crisis referrals, with no device, kept; log lines, 7
+      days.</li>
   <li><strong>Usage counts</strong>: 35 days. The hashed device code and its first-seen day: up
       to 400 days. Totals with no device: kept.</li>
-  <li><strong>Rate-limit counters</strong>: the current minute and day only.</li>
+  <li><strong>Krates Beta invitation</strong> (your email, its status, our note), <strong>account
+      and sign-in records</strong>: until you delete your account or we take you off the list.
+      Ending your access doesn't delete them, so it can be restored. Codes: deleted once used or
+      when their 10 minutes are up. Sign-in counts per email: until the day ends (UTC).</li>
+  <li><strong>Rate-limit counters</strong>: the current minute and day. Each count is deleted
+      after the day ends (UTC), about a day at most.</li>
   <li><strong>Barcode cache</strong>: 7 days.</li>
   <li><strong>Operational log lines</strong>: 7 days.</li>
 </ul>
@@ -251,14 +468,26 @@ photos, results, questions or replies. What it does keep:</p>
       in it. If you keep iPhone backups, older backups may still hold a copy until they are
       replaced.</li>
   <li><strong>AI features</strong>: switch any of them off as described above. It takes effect at
-      once; a food request in progress is cancelled. What already reached our relay or Google
-      can't be recalled, and Google deletes it within 55 days.</li>
+      once; a food request in progress is cancelled. What already reached our relays, Google or
+      Anthropic can't be recalled. Google deletes it within 55 days, and Anthropic within 30
+      days unless its usage policy or the law needs longer.</li>
+  <li><strong>Your Krates Beta account</strong>: open your profile in Krates Beta and tap
+      <strong>Delete account</strong> (it is also on the screen Krates Beta shows if your access
+      has ended). It deletes your invitation, your account, your sign-in records and every
+      phone's sign-in token from the main relay; we then take you out of Krates Beta's TestFlight
+      group, usually within an hour. To use Krates Beta again, you'll need a new invitation.</li>
+  <li><strong>Ask Krates</strong>: open About Ask Krates (the i button) and tap <strong>Stop
+      using Ask Krates</strong>. You can delete your saved visits there too.</li>
   <li><strong>Apple Health</strong>: withdraw access in Settings › Privacy &amp; Security ›
       Health › Krates.</li>
 </ul>
 
-<p>The usage counts can't be deleted on request: we can't tell which rows are yours, because
-they hold nothing that links them to you. They expire on the schedule above. You can also
+<p>In the App Store app, the main relay's usage counts can't be deleted on request: we can't
+tell which rows are yours, because they hold nothing that links them to you. In Krates Beta,
+your account links them to your sign-in email, so while you have an account you can ask us to
+delete them. Deleting your account doesn't delete them; it removes the link, after which we
+can't tell which rows are yours. To have them deleted, ask before you delete your account. The Ask Krates relay's records are kept
+under your device key's ID: to have them deleted, email us the code shown in About Ask Krates. They expire on the schedule above. You can also
 write to us (see <a href="#requests">Requests</a>).</p>
 
 <h2>What Krates never does</h2>
@@ -268,20 +497,21 @@ write to us (see <a href="#requests">Requests</a>).</p>
   <li>No advertising, no analytics or tracking SDKs, and no tracking across apps or websites</li>
   <li>Nothing shared with advertisers or data brokers</li>
   <li>No use of your health data except to show it back to you</li>
-  <li>No diagnosis or treatment advice: Krates is not a medical device</li>
+  <li>No diagnosis: Krates' findings are not a diagnosis. (In Krates Beta, Ask Krates can
+      suggest next steps and over-the-counter medicines, which a physician doesn't review.)</li>
 </ul>
 
 <h2>Adults only</h2>
 
-<p>Krates is for people 18 and over. It asks when you were born before anything else, and
-stops anyone under 18 there. Only the answer and the year are kept, on your iPhone. An adult
+<p>Krates is for people 18 and over. It asks when you were born before anything else (in
+Krates Beta, right after you sign in), and stops anyone under 18 there. Only the answer and the year are kept, on your iPhone. An adult
 may add the record of a family member they are entitled to hold, such as a child's; AI
 features are always off for a profile under 18.</p>
 
 <h2>How it is protected</h2>
 
 <p>Data on your iPhone is encrypted by iOS and locked behind your passcode. Every connection
-Krates makes is encrypted in transit. The relay serves only genuine copies of Krates, verified
+Krates makes is encrypted in transit. Both relays serve only genuine copies of our apps, verified
 with Apple's App Attest.</p>
 
 <h2>Washington and Nevada residents</h2>
@@ -296,20 +526,25 @@ data law: the categories, purposes, sources, sharing and your rights.</p>
 medical information so you can manage it, California's Confidentiality of Medical Information
 Act treats Lizwise Elv LLC as a provider of health care for that information (Civil Code
 §56.06), and we keep it to the standard of confidentiality that law requires. Your records stay
-on your iPhone; we hold none of them. When you allow an AI feature, the facts it lists go
-through our relay (Cloudflare) to Google, which processes them for us to provide that feature
-and may not use or disclose them for anything else (Civil Code §56.10(c)(3)); nothing is sent
+on your iPhone; we hold none of them. When you allow an AI feature, the facts it lists go through our relays (Cloudflare) to Google,
+which processes them for us to provide that feature and may not use or disclose them for
+anything else (Civil Code §56.10(c)(3)), or, for Ask Krates in Krates Beta, through the
+Claude API to Anthropic, with the permission you give on Ask Krates' first screen; nothing is sent
 before you allow it, and you can withdraw the permission at any time in the app. We never sell
 your medical information, use it for marketing, or share it for any purpose that is not needed
 to provide Krates to you (§56.10(d)).</p>
 
 <p><strong>Your privacy rights (CCPA).</strong> In the last 12 months, the personal information
-we or our service providers handled was: a pseudonymous device key and the hashed code made
-from it (identifiers); the daily counts described under “Our relay” (usage information); and,
+we or our service providers handled was: a pseudonymous device key, the hashed code made from
+it, and, in Krates Beta, your email address and the device key's ID kept by the Ask Krates relay
+(identifiers); the counts described under “Our relay” and “The Ask Krates relay”, and the
+sign-in records described under “Your Krates Beta account” (usage information); and,
 only for the AI features you allow, the health and food information they list (sensitive
-personal information), passed to Google and not kept by us. It all comes from your device. We
+personal information), passed to Google or Anthropic and not kept by us. It all comes from your device, except your Krates Beta email, which you gave us to invite
+you, and any note we add. We
 use it only to provide the features you ask for and to keep the service running and within
-budget. We disclose it only to the service providers named above. We do not sell or share
+budget. We disclose it only to the companies named above (for Ask Krates, Anthropic receives it
+through the Claude API). We do not sell or share
 personal information, and we use sensitive personal information only to provide the service.
 You have the right to know what we hold, to have it deleted or corrected, to limit the use of
 sensitive personal information, and not to be treated differently for using these rights. You
@@ -320,7 +555,8 @@ may use an authorised agent.</p>
 <p>To ask what we hold, to delete or correct it, to withdraw consent or to appeal a decision,
 email <a href="mailto:contact@lizwiseelv.com">contact@lizwiseelv.com</a> with
 "Privacy request" in the subject, your state, and what you'd like done. Because Krates keeps
-your data on your iPhone and we hold nothing that names you, we will usually answer by
+your data on your iPhone and we hold nothing that names you (except your email, if you use
+Krates Beta), we will usually answer by
 explaining exactly what we hold and showing you how to delete the rest in the app. We answer
 within 45 days, and there is no charge. More help is on the
 <a href="https://lizwiseelv.com/krates/support/">support page</a>.</p>
@@ -360,7 +596,31 @@ Health and health systems. They stay on your iPhone; nothing new leaves it.</p>
 cover only the general health chat, not a card's chat, and drops a line about an instruction
 the model was not given. Nothing new leaves your iPhone.</p>
 
+<p><strong>18 December 2026:</strong> describes two features in TestFlight builds only. Ask
+Krates sends a summary of your record and your conversation to Anthropic through a second relay,
+and practice visits may use Google's Gemini; Anthropic is added to who handles your data, and
+the Ask Krates relay's counts and retention are listed. Suggested checks send your age, sex,
+smoking status, work, conditions, medicines with their dates, family history and the names of
+tests on your record to Gemini. Also: card chat sends up to 20 results, not 12; the general
+health chat list adds insight cards and Eat or Skip health answers, which it already sent; the
+Safety section adds what Ask Krates does in an emergency; and the line on diagnosis now says
+what Ask Krates can suggest. App Store builds send nothing new.</p>
+
+<p><strong>18 December 2026, Krates Beta:</strong> adds Krates Beta, a separate TestFlight app
+that needs an account: your email, sign-in records and a 6-digit code emailed by Cloudflare.
+Says how long they are kept, that your account links your phone's usage counts to your email,
+and how to delete your account. Features that were in TestFlight builds are now in Krates Beta.
+The App Store app sends nothing new. Our relays no longer serve the Krates app.</p>
+
+<p><strong>24 December 2026, Krates Beta:</strong> for Krates Beta build 42 and later, the
+Safety section now gives Ask Krates' whole crisis protocol, which also covers thoughts of hurting
+someone else and eating disorders. Ask Krates says more plainly and more often that it is an AI
+and not a human. The Ask Krates relay keeps a yearly count of crisis referrals that is not linked
+to anyone, and Ask Krates asks for your permission again because of it. The App Store app sends
+nothing new.</p>
+
 <p class="links"><a href="/krates/">Krates</a> ·
+<a href="/krates/privacy/#safety">Safety and crisis protocol</a> ·
 <a href="/krates/terms/">Terms of use</a> ·
 <a href="https://lizwiseelv.com/krates/support/">Support</a> ·
 <a href="https://lizwiseelv.com/krates/consumer-health-data/">Consumer health data</a></p>
